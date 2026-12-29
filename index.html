@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mr Heagol — Personal Life Archive | Ahid Hasan</title>
-  <meta name="description" content="Mr Heagol personal archive by Heagol (Ahid Hasan). Life journey, Senior Helper in Elevator and Lift Services, and photography archive." />
+  <meta name="description" content="Mr Heagol personal archive by Heagol (Ahid Hasan) — personal life moments and photography archive." />
   <meta property="og:title" content="Mr Heagol — Personal Life Archive" />
-  <meta property="og:description" content="Personal life archive, experience, and natural photography collection of Heagol (Ahid Hasan)." />
+  <meta property="og:description" content="Personal life archive and natural photography collection of Heagol (Ahid Hasan)." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -21,7 +21,6 @@
       --danger: #9e2a2b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
@@ -30,46 +29,50 @@
     }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(247,246,242,0.95); backdrop-filter: blur(8px);
+      background: rgba(247,246,242,0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1020px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
     .brand { font-weight: 700; letter-spacing: 0.4px; font-size: 1.1rem; cursor: pointer; }
     .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.88rem; }
-    .links a {
-      color: var(--text); text-decoration: none;
-      border: 1px solid var(--border); background: var(--surface);
-      padding: 6px 14px; border-radius: 999px; transition: 0.2s;
+    .links button {
+      color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 14px;
+      border-radius: 999px; cursor: pointer; font: inherit; transition: 0.2s;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    .links a.active {
+    .links button:hover { border-color: var(--accent); color: var(--accent); }
+    .links button.active {
       background: var(--accent); color: #fff; border-color: var(--accent);
     }
-    main { max-width: 1020px; margin: 0 auto; padding: 32px 20px 72px; }
+    main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 72px; }
     .hero, .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 24px; margin-bottom: 20px;
-      scroll-margin-top: 84px;
+      border-radius: 14px; padding: 26px; margin-bottom: 20px;
+      animation: fadePage 0.2s ease;
+    }
+    @keyframes fadePage {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .tag {
       display: inline-block; font-size: 0.78rem; color: var(--accent);
       background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
     }
     h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 10px; }
-    h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; }
     h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .muted { color: var(--muted); font-size: 0.94rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
     .item-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; overflow: hidden;
     }
     .item-box img {
-      width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;
+      width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;
       background: #eceae3;
     }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
@@ -107,11 +110,12 @@
 <body>
   <header>
     <nav class="nav">
-      <div class="brand" onclick="showView('home')">MR HEAGOL</div>
+      <div class="brand" onclick="openSection('overview')">MR HEAGOL</div>
       <div class="links" id="mainNavLinks">
-        <a href="#about" class="active" onclick="selectNav(this)">About Me</a>
-        <a href="#journey" onclick="selectNav(this)">Journey</a>
-        <a href="#archive" onclick="selectNav(this)">Photography</a>
+        <button data-sec="overview" onclick="openSection('overview')">Overview</button>
+        <button data-sec="about" onclick="openSection('about')">About Me</button>
+        <button data-sec="journey" onclick="openSection('journey')">Personal Life</button>
+        <button data-sec="archive" onclick="openSection('archive')">Photography</button>
       </div>
     </nav>
   </header>
@@ -119,37 +123,32 @@
   <main>
     <!-- PUBLIC HOMEPAGE -->
     <div id="homeView">
-      <section class="hero">
+      <section class="hero" id="secHero">
         <span class="tag">Personal Life Archive • Heagol</span>
         <h1>Mr Heagol</h1>
         <p id="heroIntro" class="muted">
-          Welcome to the personal archive of <strong>Heagol</strong> (<strong>Ahid Hasan</strong>) — preserving real-life stories,
-          work experience, and natural photography in a calm, minimalist space.
+          Personal life archive of <strong>Heagol</strong> (<strong>Ahid Hasan</strong>) — memories, personal notes, and natural photography.
         </p>
       </section>
 
-      <section class="grid-2" id="about">
-        <div class="card">
-          <h2>About Me</h2>
-          <p><strong>Name:</strong> <span id="profName">Ahid Hasan</span></p>
-          <p><strong>Nickname:</strong> <span id="profNick">Heagol</span></p>
-          <p><strong>Occupation:</strong> <span id="profOcc">Senior Helper</span></p>
-          <p><strong>Industry:</strong> <span id="profInd">Elevator and Lift Services</span></p>
-          <div id="profDetails" class="muted" style="margin-top:12px;"></div>
-        </div>
+      <section class="card" id="secAbout">
+        <h2>About Me</h2>
+        <p><strong>Name:</strong> <span id="profName">Ahid Hasan</span></p>
+        <p><strong>Nickname:</strong> <span id="profNick">Heagol</span></p>
+        <div id="profDetails" class="muted" style="margin-top:12px;"></div>
+      </section>
 
-        <div class="card" id="journey">
-          <h2>Life & Experience</h2>
-          <div id="publicEvents">
-            <p class="muted">Life events and professional milestones added from your Admin Dashboard will appear here.</p>
-          </div>
+      <section class="card" id="secJourney">
+        <h2>Personal Life</h2>
+        <div id="publicEvents">
+          <p class="muted">Personal life notes and moments added from your Admin Dashboard will appear here.</p>
         </div>
       </section>
 
-      <section class="card" id="archive">
+      <section class="card" id="secArchive">
         <h2>Photography Archive</h2>
         <p class="muted">Explore categories and published natural photographs.</p>
-        <input id="searchInput" type="search" placeholder="Search photos or categories (e.g., Roses, Eagles, Rivers)..." />
+        <input id="searchInput" type="search" placeholder="Search photos or categories (e.g., Roses, Flowers)..." />
         <div class="filters" id="filterButtons"></div>
         <div class="archive-grid" id="publicCategories"></div>
         <div class="archive-grid" id="publicPhotos"></div>
@@ -193,7 +192,7 @@
 
       <div class="tabs">
         <button class="btn active" onclick="switchTab('tabProfile', this)">About Me</button>
-        <button class="btn" onclick="switchTab('tabEvents', this)">Life Journey</button>
+        <button class="btn" onclick="switchTab('tabEvents', this)">Personal Life</button>
         <button class="btn" onclick="switchTab('tabCategories', this)">Categories</button>
         <button class="btn" onclick="switchTab('tabPhotos', this)">Photos</button>
       </div>
@@ -205,38 +204,35 @@
           <div class="grid-2">
             <div><label>Full Name</label><input id="inName" type="text" required /></div>
             <div><label>Nickname</label><input id="inNick" type="text" required /></div>
-            <div><label>Occupation</label><input id="inOcc" type="text" /></div>
-            <div><label>Industry</label><input id="inInd" type="text" /></div>
           </div>
           <label>Personal Introduction</label><textarea id="inIntro" rows="2"></textarea>
-          <label>Background</label><textarea id="inBackground" rows="2"></textarea>
-          <label>Interests</label><textarea id="inInterests" rows="2"></textarea>
-          <label>Skills</label><textarea id="inSkills" rows="2"></textarea>
-          <label>Personal Achievements</label><textarea id="inAchievements" rows="2"></textarea>
-          <label>Future Ambitions</label><textarea id="inAmbitions" rows="2"></textarea>
+          <label>Personal Notes / Background</label><textarea id="inBackground" rows="2"></textarea>
+          <label>Interests & Likes</label><textarea id="inInterests" rows="2"></textarea>
+          <label>Memories & Milestones</label><textarea id="inAchievements" rows="2"></textarea>
+          <label>Personal Wishes</label><textarea id="inAmbitions" rows="2"></textarea>
           <button type="submit" class="btn btn-primary">Save Profile</button>
         </form>
       </div>
 
-      <!-- TAB: LIFE EVENTS -->
+      <!-- TAB: PERSONAL LIFE -->
       <div id="tabEvents" class="card admin-tab hidden">
-        <h2>Add Life Event / Experience</h2>
+        <h2>Add Personal Life Note</h2>
         <form onsubmit="addEvent(event)">
           <div class="grid-2">
-            <div><label>Title</label><input id="evTitle" type="text" required placeholder="e.g., Joined Elevator Maintenance Team" /></div>
-            <div><label>Date / Year</label><input id="evDate" type="text" placeholder="e.g., 2024" /></div>
+            <div><label>Title</label><input id="evTitle" type="text" required placeholder="e.g., Morning walk memory" /></div>
+            <div><label>Date / Year (optional)</label><input id="evDate" type="text" placeholder="e.g., 2026" /></div>
           </div>
-          <label>Category</label>
+          <label>Type</label>
           <select id="evCat">
-            <option value="Life">Life</option>
-            <option value="Experience">Professional Experience</option>
+            <option value="Personal">Personal</option>
+            <option value="Memory">Memory</option>
             <option value="Milestone">Milestone</option>
           </select>
-          <label>Description</label><textarea id="evDesc" rows="2"></textarea>
-          <button type="submit" class="btn btn-primary">Add Event</button>
+          <label>Details</label><textarea id="evDesc" rows="2"></textarea>
+          <button type="submit" class="btn btn-primary">Add Note</button>
         </form>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <h3>Existing Events</h3>
+        <h3>Saved Personal Notes</h3>
         <div id="adminEventsList"></div>
       </div>
 
@@ -245,7 +241,7 @@
         <h2>Create Category / Subcategory</h2>
         <form onsubmit="addCategory(event)">
           <div class="grid-2">
-            <div><label>Category Name</label><input id="catName" type="text" required placeholder="e.g., Red Roses" /></div>
+            <div><label>Category Name</label><input id="catName" type="text" required placeholder="e.g., Flowers" /></div>
             <div><label>Parent Category (optional)</label><select id="catParent"><option value="">None (Main Category)</option></select></div>
           </div>
           <label>Description</label><textarea id="catDesc" rows="2"></textarea>
@@ -262,12 +258,12 @@
         <form onsubmit="addPhoto(event)">
           <label>Image URL</label><input id="phUrl" type="url" required placeholder="https://..." />
           <div class="grid-2">
-            <div><label>Title</label><input id="phTitle" type="text" placeholder="e.g., Morning Red Rose" /></div>
+            <div><label>Title</label><input id="phTitle" type="text" placeholder="e.g., Golden Yellow Rose" /></div>
             <div><label>Category</label><select id="phCat"><option value="">Uncategorized</option></select></div>
-            <div><label>Common Name</label><input id="phCommon" type="text" placeholder="e.g., Garden Rose" /></div>
+            <div><label>Common Name</label><input id="phCommon" type="text" placeholder="e.g., Yellow Rose" /></div>
             <div><label>Scientific Name</label><input id="phSci" type="text" placeholder="e.g., Rosa" /></div>
           </div>
-          <label>Tags (comma separated)</label><input id="phTags" type="text" placeholder="rose, red, morning" />
+          <label>Tags (comma separated)</label><input id="phTags" type="text" placeholder="rose, yellow, flower" />
           <label>Description</label><textarea id="phDesc" rows="2"></textarea>
           <label style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
             <input id="phPub" type="checkbox" style="width:auto; margin:0;" checked /> Publish immediately
@@ -295,12 +291,20 @@
     let allPhotos = [];
     let allEvents = [];
     let activeFilter = "ALL";
+    let currentSection = "overview";
     let currentUser = null;
 
-    function selectNav(el) {
+    function openSection(sec) {
+      currentSection = sec;
       showView("home");
-      document.querySelectorAll("#mainNavLinks a").forEach(a => a.classList.remove("active"));
-      el.classList.add("active");
+      document.querySelectorAll("#mainNavLinks button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sec === sec);
+      });
+      document.getElementById("secHero").classList.toggle("hidden", sec !== "overview");
+      document.getElementById("secAbout").classList.toggle("hidden", !(sec === "overview" || sec === "about"));
+      document.getElementById("secJourney").classList.toggle("hidden", !(sec === "overview" || sec === "journey"));
+      document.getElementById("secArchive").classList.toggle("hidden", !(sec === "overview" || sec === "archive"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showMsg(elId, text, isError = false) {
@@ -331,7 +335,7 @@
 
     async function openAdminBySecretHash() {
       if (window.location.hash !== ADMIN_HASH) {
-        showView("home");
+        openSection(currentSection);
         return;
       }
       const { data: { session } } = await sb.auth.getSession();
@@ -359,7 +363,7 @@
     async function handleLogout() {
       await sb.auth.signOut();
       currentUser = null;
-      showView("home");
+      openSection("overview");
     }
 
     async function loadPublicData() {
@@ -374,15 +378,12 @@
         const p = pRes.data;
         document.getElementById("profName").textContent = p.name || "Ahid Hasan";
         document.getElementById("profNick").textContent = p.nickname || "Heagol";
-        document.getElementById("profOcc").textContent = p.occupation || "Senior Helper";
-        document.getElementById("profInd").textContent = p.industry || "Elevator and Lift Services";
         if (p.intro) document.getElementById("heroIntro").textContent = p.intro;
         const extras = [
           ["Background", p.background],
           ["Interests", p.interests],
-          ["Skills", p.skills],
-          ["Achievements", p.achievements],
-          ["Future Ambitions", p.ambitions]
+          ["Memories", p.achievements],
+          ["Wishes", p.ambitions]
         ].filter(x => x[1]);
         document.getElementById("profDetails").innerHTML = extras.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join("");
       }
@@ -390,7 +391,7 @@
       allEvents = eRes.data || [];
       document.getElementById("publicEvents").innerHTML = allEvents.length
         ? allEvents.map(ev => `<div class="event-item"><strong>${ev.title}</strong> ${ev.event_date ? `<span class="muted">(${ev.event_date})</span>` : ""}<p class="muted">${ev.description || ""}</p></div>`).join("")
-        : `<p class="muted">Life events and professional milestones added from your Admin Dashboard will appear here.</p>`;
+        : `<p class="muted">Personal life notes and moments added from your Admin Dashboard will appear here.</p>`;
 
       allCategories = cRes.data || [];
       allPhotos = phRes.data || [];
@@ -449,14 +450,11 @@
       ]);
 
       const p = pRes.data || {};
-      document.getElementById("inName").value = p.name || "";
-      document.getElementById("inNick").value = p.nickname || "";
-      document.getElementById("inOcc").value = p.occupation || "";
-      document.getElementById("inInd").value = p.industry || "";
+      document.getElementById("inName").value = p.name || "Ahid Hasan";
+      document.getElementById("inNick").value = p.nickname || "Heagol";
       document.getElementById("inIntro").value = p.intro || "";
       document.getElementById("inBackground").value = p.background || "";
       document.getElementById("inInterests").value = p.interests || "";
-      document.getElementById("inSkills").value = p.skills || "";
       document.getElementById("inAchievements").value = p.achievements || "";
       document.getElementById("inAmbitions").value = p.ambitions || "";
 
@@ -466,7 +464,7 @@
           <div><strong>${ev.title}</strong> <span class="muted">(${ev.event_date || ev.category})</span></div>
           <button class="btn btn-danger" onclick="deleteRow('life_events','${ev.id}')">Delete</button>
         </div>
-      `).join("") || `<p class="muted">No events yet.</p>`;
+      `).join("") || `<p class="muted">No personal notes yet.</p>`;
 
       const cats = cRes.data || [];
       const catOpts = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
@@ -500,12 +498,12 @@
         id: 1,
         name: document.getElementById("inName").value.trim(),
         nickname: document.getElementById("inNick").value.trim(),
-        occupation: document.getElementById("inOcc").value.trim(),
-        industry: document.getElementById("inInd").value.trim(),
+        occupation: "",
+        industry: "",
         intro: document.getElementById("inIntro").value.trim(),
         background: document.getElementById("inBackground").value.trim(),
         interests: document.getElementById("inInterests").value.trim(),
-        skills: document.getElementById("inSkills").value.trim(),
+        skills: "",
         achievements: document.getElementById("inAchievements").value.trim(),
         ambitions: document.getElementById("inAmbitions").value.trim(),
         updated_at: new Date().toISOString()
@@ -526,7 +524,7 @@
       });
       if (error) return showMsg("adminMsg", error.message, true);
       e.target.reset();
-      showMsg("adminMsg", "Event added!");
+      showMsg("adminMsg", "Note added!");
       loadAdminData();
     }
 
@@ -580,7 +578,7 @@
 
     window.addEventListener("hashchange", openAdminBySecretHash);
     document.getElementById("searchInput").addEventListener("input", renderArchive);
-    loadPublicData();
+    openSection("overview");
     openAdminBySecretHash();
   </script>
 </body>
