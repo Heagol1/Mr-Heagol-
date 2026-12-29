@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr Heagol — Personal Life Archive | Ahid Hasan</title>
-  <meta name="description" content="Mr Heagol personal archive by Heagol (Ahid Hasan) — personal life moments and photography archive." />
+  <title>Mr Heagol — Personal Life Archive</title>
+  <meta name="description" content="Personal life moments, custom notes, and natural photography archive of Ahid Hasan (Mr Heagol)." />
   <meta property="og:title" content="Mr Heagol — Personal Life Archive" />
-  <meta property="og:description" content="Personal life archive and natural photography collection of Heagol (Ahid Hasan)." />
+  <meta property="og:description" content="Personal life moments, custom notes, and natural photography archive." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -16,570 +16,539 @@
       --text: #1c1e1d;
       --muted: #5c625e;
       --accent: #2f5241;
-      --accent-soft: #e9f0ec;
-      --border: #e3e1da;
-      --danger: #9e2a2b;
+      --accent-soft: #e6efe9;
+      --border: #e2e0d8;
+      --danger: #b42318;
+      --radius: 14px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      min-height: 100vh;
     }
+
+    /* Header & Nav */
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(247,246,242,0.96); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .nav {
-      max-width: 1060px; margin: 0 auto; padding: 14px 20px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { font-weight: 700; letter-spacing: 0.4px; font-size: 1.1rem; cursor: pointer; }
-    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.88rem; }
-    .links button {
-      color: var(--text); background: var(--surface);
-      border: 1px solid var(--border); padding: 6px 14px;
-      border-radius: 999px; cursor: pointer; font: inherit; transition: 0.2s;
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
     }
-    .links button:hover { border-color: var(--accent); color: var(--accent); }
-    .links button.active {
-      background: var(--accent); color: #fff; border-color: var(--accent);
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 72px; }
-    .hero, .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 26px; margin-bottom: 20px;
-      animation: fadePage 0.2s ease;
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
     }
-    @keyframes fadePage {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    nav button:hover, nav button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
     }
+
+    /* Layout */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .hero img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-soft);
+    }
+    .hero h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.96rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    /* Filters & Grid */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #eae8e0;
+    }
+    .photo-body { padding: 14px; }
+    .photo-body h3 { font-size: 1rem; margin-bottom: 4px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
-      display: inline-block; font-size: 0.78rem; color: var(--accent);
-      background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 10px; }
-    h2 { font-size: 1.35rem; margin-bottom: 12px; }
-    h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .muted { color: var(--muted); font-size: 0.94rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-    .item-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; overflow: hidden;
-    }
-    .item-box img {
-      width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;
-      background: #eceae3;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+
+    /* Buttons & Forms */
     .btn {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .btn.active, .btn-primary {
-      background: var(--accent); color: #fff; border-color: var(--accent);
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
     .btn-danger {
-      background: var(--danger); color: #fff; border-color: var(--danger);
+      background: var(--danger);
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
     }
     input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      font: inherit; font-size: 0.94rem; margin-top: 6px; margin-bottom: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      background: #fff;
     }
-    label { font-size: 0.86rem; font-weight: 600; color: var(--muted); display: block; }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .hidden { display: none !important; }
-    .status-msg {
-      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px;
-      font-size: 0.9rem; background: var(--accent-soft); color: var(--accent);
-    }
-    .status-msg.error { background: #fbeaea; color: var(--danger); }
-    .event-item { border-left: 3px solid var(--accent); padding-left: 14px; margin-bottom: 14px; }
-    footer {
-      border-top: 1px solid var(--border); text-align: center;
-      padding: 24px 16px; color: var(--muted); font-size: 0.88rem;
+    label { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    .status { font-size: 0.88rem; margin-top: 8px; color: var(--accent); }
+    .status.error { color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <nav class="nav">
-      <div class="brand" onclick="openSection('overview')">MR HEAGOL</div>
-      <div class="links" id="mainNavLinks">
-        <button data-sec="overview" onclick="openSection('overview')">Overview</button>
-        <button data-sec="about" onclick="openSection('about')">About Me</button>
-        <button data-sec="journey" onclick="openSection('journey')">Personal Life</button>
-        <button data-sec="archive" onclick="openSection('archive')">Photography</button>
-      </div>
-    </nav>
+    <div class="nav-wrap">
+      <a href="#overview" class="brand" onclick="showSection('overview')">Mr Heagol</a>
+      <nav>
+        <button data-tab="overview" class="active" onclick="showSection('overview')">Overview</button>
+        <button data-tab="about" onclick="showSection('about')">About Me</button>
+        <button data-tab="life" onclick="showSection('life')">Personal Life</button>
+        <button data-tab="photography" onclick="showSection('photography')">Photography</button>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- PUBLIC HOMEPAGE -->
-    <div id="homeView">
-      <section class="hero" id="secHero">
-        <span class="tag">Personal Life Archive • Heagol</span>
-        <h1>Mr Heagol</h1>
-        <p id="heroIntro" class="muted">
-          Personal life archive of <strong>Heagol</strong> (<strong>Ahid Hasan</strong>) — memories, personal notes, and natural photography.
-        </p>
-      </section>
-
-      <section class="card" id="secAbout">
-        <h2>About Me</h2>
-        <p><strong>Name:</strong> <span id="profName">Ahid Hasan</span></p>
-        <p><strong>Nickname:</strong> <span id="profNick">Heagol</span></p>
-        <div id="profDetails" class="muted" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="card" id="secJourney">
-        <h2>Personal Life</h2>
-        <div id="publicEvents">
-          <p class="muted">Personal life notes and moments added from your Admin Dashboard will appear here.</p>
-        </div>
-      </section>
-
-      <section class="card" id="secArchive">
-        <h2>Photography Archive</h2>
-        <p class="muted">Explore categories and published natural photographs.</p>
-        <input id="searchInput" type="search" placeholder="Search photos or categories (e.g., Roses, Flowers)..." />
-        <div class="filters" id="filterButtons"></div>
-        <div class="archive-grid" id="publicCategories"></div>
-        <div class="archive-grid" id="publicPhotos"></div>
-      </section>
-    </div>
-
-    <!-- ADMIN LOGIN VIEW -->
-    <div id="loginView" class="hidden">
-      <div class="card" style="max-width:440px; margin:40px auto;">
-        <span class="tag">Private Access</span>
-        <h2>Admin Login</h2>
-        <p class="muted" style="margin-bottom:16px;">Sign in with your Supabase administrator account to manage Mr Heagol.</p>
-        <div id="loginMsg" class="status-msg hidden"></div>
-        <form onsubmit="handleLogin(event)">
-          <label>Email</label>
-          <input id="loginEmail" type="email" required placeholder="your@email.com" />
-          <label>Password</label>
-          <input id="loginPassword" type="password" required placeholder="••••••••" />
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary">Sign In</button>
-            <button type="button" class="btn" onclick="showView('home')">Back to Site</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- ADMIN DASHBOARD VIEW -->
-    <div id="adminView" class="hidden">
-      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+    <!-- OVERVIEW -->
+    <section id="overview" class="page-section active">
+      <div class="hero">
+        <img id="heroAvatar" src="1000053080.png" alt="Mr Heagol portrait" onerror="this.style.display='none'" />
         <div>
-          <span class="tag">Private Admin Dashboard</span>
-          <h2 style="margin:0;">Manage Mr Heagol</h2>
-        </div>
-        <div class="row-actions" style="margin:0;">
-          <button class="btn" onclick="showView('home')">View Public Site</button>
-          <button class="btn btn-danger" onclick="handleLogout()">Sign Out</button>
+          <h1>Ahid Hasan (Mr Heagol)</h1>
+          <p>Personal life archive — quiet moments, custom notes, and natural photography collected in one calm place.</p>
         </div>
       </div>
 
-      <div id="adminMsg" class="status-msg hidden"></div>
+      <div class="card">
+        <h2>Recent Highlights</h2>
+        <div id="overviewPhotos" class="grid"></div>
+      </div>
+    </section>
 
-      <div class="tabs">
-        <button class="btn active" onclick="switchTab('tabProfile', this)">About Me</button>
-        <button class="btn" onclick="switchTab('tabEvents', this)">Personal Life</button>
-        <button class="btn" onclick="switchTab('tabCategories', this)">Categories</button>
-        <button class="btn" onclick="switchTab('tabPhotos', this)">Photos</button>
+    <!-- ABOUT ME -->
+    <section id="about" class="page-section">
+      <div class="card">
+        <h2>About Me</h2>
+        <p id="aboutText">A quiet personal space created by Ahid Hasan (Heagol) to preserve everyday memories, personal reflections, and nature photography.</p>
+      </div>
+    </section>
+
+    <!-- PERSONAL LIFE -->
+    <section id="life" class="page-section">
+      <div class="card">
+        <h2>Personal Life & Notes</h2>
+        <div id="notesList"></div>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY -->
+    <section id="photography" class="page-section">
+      <div class="card">
+        <h2>Photography Archive</h2>
+        <div id="categoryFilters" class="filter-bar"></div>
+        <div id="photoGallery" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- SECRET ADMIN PANEL (#heagol-admin) -->
+    <section id="admin" class="page-section">
+      <div id="adminLoginCard" class="card">
+        <h2>Admin Sign In</h2>
+        <label for="adminEmail">Email</label>
+        <input id="adminEmail" type="email" placeholder="you@example.com" />
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="••••••••" />
+        <button class="btn" onclick="adminSignIn()">Sign In</button>
+        <p id="loginStatus" class="status"></p>
       </div>
 
-      <!-- TAB: PROFILE -->
-      <div id="tabProfile" class="card admin-tab">
-        <h2>Edit About Me</h2>
-        <form onsubmit="saveProfile(event)">
-          <div class="grid-2">
-            <div><label>Full Name</label><input id="inName" type="text" required /></div>
-            <div><label>Nickname</label><input id="inNick" type="text" required /></div>
-          </div>
-          <label>Personal Introduction</label><textarea id="inIntro" rows="2"></textarea>
-          <label>Personal Notes / Background</label><textarea id="inBackground" rows="2"></textarea>
-          <label>Interests & Likes</label><textarea id="inInterests" rows="2"></textarea>
-          <label>Memories & Milestones</label><textarea id="inAchievements" rows="2"></textarea>
-          <label>Personal Wishes</label><textarea id="inAmbitions" rows="2"></textarea>
-          <button type="submit" class="btn btn-primary">Save Profile</button>
-        </form>
-      </div>
+      <div id="adminPanel" style="display:none;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>Admin Panel</h2>
+          <button class="btn btn-secondary" onclick="adminSignOut()">Sign Out</button>
+        </div>
 
-      <!-- TAB: PERSONAL LIFE -->
-      <div id="tabEvents" class="card admin-tab hidden">
-        <h2>Add Personal Life Note</h2>
-        <form onsubmit="addEvent(event)">
-          <div class="grid-2">
-            <div><label>Title</label><input id="evTitle" type="text" required placeholder="e.g., Morning walk memory" /></div>
-            <div><label>Date / Year (optional)</label><input id="evDate" type="text" placeholder="e.g., 2026" /></div>
-          </div>
-          <label>Type</label>
-          <select id="evCat">
-            <option value="Personal">Personal</option>
-            <option value="Memory">Memory</option>
-            <option value="Milestone">Milestone</option>
-          </select>
-          <label>Details</label><textarea id="evDesc" rows="2"></textarea>
-          <button type="submit" class="btn btn-primary">Add Note</button>
-        </form>
-        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <h3>Saved Personal Notes</h3>
-        <div id="adminEventsList"></div>
-      </div>
+        <!-- Admin Photos Tab -->
+        <div class="card">
+          <h2>Add / Analyze Photo</h2>
+          <label for="phUrl">Photo URL</label>
+          <input id="phUrl" type="url" placeholder="https://..." />
 
-      <!-- TAB: CATEGORIES -->
-      <div id="tabCategories" class="card admin-tab hidden">
-        <h2>Create Category / Subcategory</h2>
-        <form onsubmit="addCategory(event)">
-          <div class="grid-2">
-            <div><label>Category Name</label><input id="catName" type="text" required placeholder="e.g., Flowers" /></div>
-            <div><label>Parent Category (optional)</label><select id="catParent"><option value="">None (Main Category)</option></select></div>
-          </div>
-          <label>Description</label><textarea id="catDesc" rows="2"></textarea>
-          <button type="submit" class="btn btn-primary">Add Category</button>
-        </form>
-        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <h3>All Categories</h3>
-        <div id="adminCategoriesList" class="archive-grid"></div>
-      </div>
+          <button type="button" class="btn btn-secondary" id="aiAnalyzeBtn" onclick="analyzePhotoWithAI()" style="margin-bottom:12px;">
+            Analyze Photo with AI
+          </button>
+          <p id="aiStatus" class="status"></p>
 
-      <!-- TAB: PHOTOS -->
-      <div id="tabPhotos" class="card admin-tab hidden">
-        <h2>Add Photograph</h2>
-        <form onsubmit="addPhoto(event)">
-          <label>Image URL</label><input id="phUrl" type="url" required placeholder="https://..." />
-          <div class="grid-2">
-            <div><label>Title</label><input id="phTitle" type="text" placeholder="e.g., Golden Yellow Rose" /></div>
-            <div><label>Category</label><select id="phCat"><option value="">Uncategorized</option></select></div>
-            <div><label>Common Name</label><input id="phCommon" type="text" placeholder="e.g., Yellow Rose" /></div>
-            <div><label>Scientific Name</label><input id="phSci" type="text" placeholder="e.g., Rosa" /></div>
-          </div>
-          <label>Tags (comma separated)</label><input id="phTags" type="text" placeholder="rose, yellow, flower" />
-          <label>Description</label><textarea id="phDesc" rows="2"></textarea>
-          <label style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
-            <input id="phPub" type="checkbox" style="width:auto; margin:0;" checked /> Publish immediately
-          </label>
-          <button type="submit" class="btn btn-primary">Save Photo</button>
-        </form>
-        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <h3>Manage Photographs</h3>
-        <div id="adminPhotosList" class="archive-grid"></div>
+          <label for="phTitle">Title</label>
+          <input id="phTitle" type="text" placeholder="Photo title" />
+
+          <label for="phCommon">Common Name</label>
+          <input id="phCommon" type="text" placeholder="e.g., Hibiscus, Evening Sky" />
+
+          <label for="phCategory">Category</label>
+          <input id="phCategory" type="text" placeholder="e.g., Flowers, Sunset, Nature" />
+
+          <label for="phTags">Tags (comma separated)</label>
+          <input id="phTags" type="text" placeholder="nature, flower, macro" />
+
+          <label for="phDesc">Description</label>
+          <textarea id="phDesc" rows="3" placeholder="Short natural description..."></textarea>
+
+          <button type="button" class="btn" onclick="savePhoto()">Save Photo</button>
+          <p id="savePhotoStatus" class="status"></p>
+        </div>
+
+        <div class="card">
+          <h2>Saved Photos</h2>
+          <div id="adminPhotoList" class="grid"></div>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
-
-  <footer>
-    Mr Heagol • Personal Archive of Heagol (Ahid Hasan)
-  </footer>
 
   <script>
     const SUPABASE_URL = "https://evgjfeuacsljvsmkzing.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_I7q2EAAYFLKHdw5Me58irw_K_KLu_qI";
-    const ADMIN_HASH = "#heagol-admin";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY"; // Replace with your anon key
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let allCategories = [];
     let allPhotos = [];
-    let allEvents = [];
-    let activeFilter = "ALL";
-    let currentSection = "overview";
-    let currentUser = null;
+    let activeCategory = "All";
 
-    function openSection(sec) {
-      currentSection = sec;
-      showView("home");
-      document.querySelectorAll("#mainNavLinks button").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.sec === sec);
+    // Navigation & Secret Admin Hash
+    function showSection(id) {
+      document.querySelectorAll(".page-section").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === id);
       });
-      document.getElementById("secHero").classList.toggle("hidden", sec !== "overview");
-      document.getElementById("secAbout").classList.toggle("hidden", !(sec === "overview" || sec === "about"));
-      document.getElementById("secJourney").classList.toggle("hidden", !(sec === "overview" || sec === "journey"));
-      document.getElementById("secArchive").classList.toggle("hidden", !(sec === "overview" || sec === "archive"));
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showMsg(elId, text, isError = false) {
-      const el = document.getElementById(elId);
-      el.textContent = text;
-      el.className = "status-msg" + (isError ? " error" : "");
-      setTimeout(() => el.classList.add("hidden"), 4000);
-    }
-
-    function showView(view) {
-      document.getElementById("homeView").classList.toggle("hidden", view !== "home");
-      document.getElementById("loginView").classList.toggle("hidden", view !== "login");
-      document.getElementById("adminView").classList.toggle("hidden", view !== "admin");
-      if (view === "home") {
-        if (window.location.hash === ADMIN_HASH) {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
+    function checkHash() {
+      if (location.hash === "#heagol-admin") {
+        showSection("admin");
+        checkAdminSession();
+      } else {
+        const clean = location.hash.replace("#", "");
+        if (["overview", "about", "life", "photography"].includes(clean)) {
+          showSection(clean);
         }
-        loadPublicData();
       }
     }
+    window.addEventListener("hashchange", checkHash);
 
-    function switchTab(tabId, btn) {
-      document.querySelectorAll(".admin-tab").forEach(t => t.classList.add("hidden"));
-      document.getElementById(tabId).classList.remove("hidden");
-      document.querySelectorAll(".tabs .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
+    // Load Public Photos (strictly deduplicated by id)
+    async function loadPhotos() {
+      const { data, error } = await sb
+        .from("photos")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    async function openAdminBySecretHash() {
-      if (window.location.hash !== ADMIN_HASH) {
-        openSection(currentSection);
+      if (error) {
+        console.error("Load photos error:", error.message);
         return;
       }
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        currentUser = session.user;
-        showView("admin");
-        await loadAdminData();
-      } else {
-        showView("login");
-      }
-    }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showMsg("loginMsg", error.message, true);
-      currentUser = data.user;
-      window.location.hash = ADMIN_HASH;
-      showView("admin");
-      await loadAdminData();
-    }
+      const seen = new Set();
+      allPhotos = (data || []).filter(p => {
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
 
-    async function handleLogout() {
-      await sb.auth.signOut();
-      currentUser = null;
-      openSection("overview");
-    }
-
-    async function loadPublicData() {
-      const [pRes, eRes, cRes, phRes] = await Promise.all([
-        sb.from("profile").select("*").eq("id", 1).maybeSingle(),
-        sb.from("life_events").select("*").eq("published", true).order("created_at", { ascending: false }),
-        sb.from("categories").select("*").order("name"),
-        sb.from("photos").select("*").eq("published", true).order("created_at", { ascending: false })
-      ]);
-
-      if (pRes.data) {
-        const p = pRes.data;
-        document.getElementById("profName").textContent = p.name || "Ahid Hasan";
-        document.getElementById("profNick").textContent = p.nickname || "Heagol";
-        if (p.intro) document.getElementById("heroIntro").textContent = p.intro;
-        const extras = [
-          ["Background", p.background],
-          ["Interests", p.interests],
-          ["Memories", p.achievements],
-          ["Wishes", p.ambitions]
-        ].filter(x => x[1]);
-        document.getElementById("profDetails").innerHTML = extras.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join("");
-      }
-
-      allEvents = eRes.data || [];
-      document.getElementById("publicEvents").innerHTML = allEvents.length
-        ? allEvents.map(ev => `<div class="event-item"><strong>${ev.title}</strong> ${ev.event_date ? `<span class="muted">(${ev.event_date})</span>` : ""}<p class="muted">${ev.description || ""}</p></div>`).join("")
-        : `<p class="muted">Personal life notes and moments added from your Admin Dashboard will appear here.</p>`;
-
-      allCategories = cRes.data || [];
-      allPhotos = phRes.data || [];
+      renderOverview();
       renderFilters();
-      renderArchive();
+      renderGallery();
+      renderAdminPhotos();
+    }
+
+    function renderOverview() {
+      const box = document.getElementById("overviewPhotos");
+      box.innerHTML = allPhotos.slice(0, 4).map(p => photoCardHTML(p)).join("") || `<p class="muted">No photos yet.</p>`;
     }
 
     function renderFilters() {
-      const topCats = allCategories.filter(c => !c.parent_id);
-      const wrap = document.getElementById("filterButtons");
-      const items = [{ id: "ALL", name: "ALL" }, ...topCats];
-      wrap.innerHTML = items.map(c =>
-        `<button class="btn ${activeFilter === c.id ? "active" : ""}" onclick="setFilter('${c.id}')">${c.name}</button>`
-      ).join("");
-    }
-
-    function setFilter(id) {
-      activeFilter = id;
-      renderFilters();
-      renderArchive();
-    }
-
-    function renderArchive() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filteredCats = allCategories.filter(c => {
-        const matchF = activeFilter === "ALL" || c.id === activeFilter || c.parent_id === activeFilter;
-        const matchQ = !q || (c.name + " " + (c.description || "")).toLowerCase().includes(q);
-        return matchF && matchQ;
-      });
-      document.getElementById("publicCategories").innerHTML = filteredCats.map(c =>
-        `<div class="item-box"><span class="tag">Category</span><h3>${c.name}</h3><p class="muted">${c.description || ""}</p></div>`
-      ).join("");
-
-      const filteredPhotos = allPhotos.filter(p => {
-        const cat = allCategories.find(c => c.id === p.category_id);
-        const matchF = activeFilter === "ALL" || p.category_id === activeFilter || (cat && cat.parent_id === activeFilter);
-        const text = [p.title, p.common_name, p.scientific_name, p.description, (p.tags || []).join(" ")].join(" ").toLowerCase();
-        return matchF && (!q || text.includes(q));
-      });
-      document.getElementById("publicPhotos").innerHTML = filteredPhotos.map(p => `
-        <div class="item-box">
-          <img src="${p.thumbnail_url || p.image_url}" alt="${p.title || p.common_name || 'Photo'}" loading="lazy" />
-          <h3>${p.title || p.common_name || "Untitled"}</h3>
-          ${p.scientific_name ? `<p class="muted"><em>${p.scientific_name}</em></p>` : ""}
-          <p class="muted">${p.description || ""}</p>
-        </div>
+      const categories = ["All", ...new Set(allPhotos.map(p => (p.category || "").trim()).filter(Boolean))];
+      const bar = document.getElementById("categoryFilters");
+      bar.innerHTML = categories.map(cat => `
+        <button class="chip ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
+          ${cat}
+        </button>
       `).join("");
     }
 
-    async function loadAdminData() {
-      const [pRes, eRes, cRes, phRes] = await Promise.all([
-        sb.from("profile").select("*").eq("id", 1).maybeSingle(),
-        sb.from("life_events").select("*").order("created_at", { ascending: false }),
-        sb.from("categories").select("*").order("name"),
-        sb.from("photos").select("*").order("created_at", { ascending: false })
-      ]);
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderGallery();
+    }
 
-      const p = pRes.data || {};
-      document.getElementById("inName").value = p.name || "Ahid Hasan";
-      document.getElementById("inNick").value = p.nickname || "Heagol";
-      document.getElementById("inIntro").value = p.intro || "";
-      document.getElementById("inBackground").value = p.background || "";
-      document.getElementById("inInterests").value = p.interests || "";
-      document.getElementById("inAchievements").value = p.achievements || "";
-      document.getElementById("inAmbitions").value = p.ambitions || "";
+    function renderGallery() {
+      const filtered = activeCategory === "All"
+        ? allPhotos
+        : allPhotos.filter(p => (p.category || "").trim().toLowerCase() === activeCategory.toLowerCase());
 
-      const events = eRes.data || [];
-      document.getElementById("adminEventsList").innerHTML = events.map(ev => `
-        <div class="item-box" style="margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; align-items:center;">
-          <div><strong>${ev.title}</strong> <span class="muted">(${ev.event_date || ev.category})</span></div>
-          <button class="btn btn-danger" onclick="deleteRow('life_events','${ev.id}')">Delete</button>
-        </div>
-      `).join("") || `<p class="muted">No personal notes yet.</p>`;
+      const box = document.getElementById("photoGallery");
+      box.innerHTML = filtered.map(p => photoCardHTML(p)).join("") || `<p class="muted">No photos in this category.</p>`;
+    }
 
-      const cats = cRes.data || [];
-      const catOpts = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
-      document.getElementById("catParent").innerHTML = `<option value="">None (Main Category)</option>` + catOpts;
-      document.getElementById("phCat").innerHTML = `<option value="">Uncategorized</option>` + catOpts;
-      document.getElementById("adminCategoriesList").innerHTML = cats.map(c => `
-        <div class="item-box">
-          <h3>${c.name}</h3>
-          <p class="muted">${c.description || ""}</p>
-          <button class="btn btn-danger" style="margin-top:8px;" onclick="deleteRow('categories','${c.id}')">Delete</button>
-        </div>
-      `).join("") || `<p class="muted">No categories yet.</p>`;
+    function photoCardHTML(p, isAdmin = false) {
+      const tags = (Array.isArray(p.tags) ? p.tags : (p.tags || "").split(","))
+        .map(t => t.trim())
+        .filter(Boolean);
 
-      const photos = phRes.data || [];
-      document.getElementById("adminPhotosList").innerHTML = photos.map(ph => `
-        <div class="item-box">
-          <img src="${ph.image_url}" alt="${ph.title || ''}" />
-          <h3>${ph.title || ph.common_name || "Untitled"}</h3>
-          <p class="muted">Status: ${ph.published ? "Published" : "Draft"}</p>
-          <div class="row-actions">
-            <button class="btn" onclick="togglePhoto('${ph.id}', ${!ph.published})">${ph.published ? "Unpublish" : "Publish"}</button>
-            <button class="btn btn-danger" onclick="deleteRow('photos','${ph.id}')">Delete</button>
+      return `
+        <div class="photo-card">
+          <img src="${p.url || p.image_url || ""}" alt="${p.title || "Photo"}" loading="lazy" />
+          <div class="photo-body">
+            <h3>${p.title || "Untitled"}</h3>
+            ${p.common_name ? `<p class="muted">${p.common_name}</p>` : ""}
+            ${p.description ? `<p class="muted" style="margin-top:4px;">${p.description}</p>` : ""}
+            <div class="tag-row">
+              ${tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            ${isAdmin ? `<button class="btn btn-danger" style="margin-top:10px;" onclick="deletePhoto('${p.id}')">Delete</button>` : ""}
           </div>
         </div>
-      `).join("") || `<p class="muted">No photos yet.</p>`;
+      `;
     }
 
-    async function saveProfile(e) {
-      e.preventDefault();
+    // Admin Auth
+    async function checkAdminSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      document.getElementById("adminLoginCard").style.display = session ? "none" : "block";
+      document.getElementById("adminPanel").style.display = session ? "block" : "none";
+    }
+
+    async function adminSignIn() {
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const status = document.getElementById("loginStatus");
+      status.className = "status";
+      status.textContent = "Signing in...";
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        status.className = "status error";
+        status.textContent = error.message;
+        return;
+      }
+      status.textContent = "";
+      checkAdminSession();
+    }
+
+    async function adminSignOut() {
+      await sb.auth.signOut();
+      checkAdminSession();
+    }
+
+    // AI Photo Analyze (Supabase Edge Function: analyze-photo)
+    async function analyzePhotoWithAI() {
+      const imageUrl = document.getElementById("phUrl").value.trim();
+      const status = document.getElementById("aiStatus");
+      const btn = document.getElementById("aiAnalyzeBtn");
+
+      if (!imageUrl) {
+        status.className = "status error";
+        status.textContent = "Please paste a photo URL first.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "status";
+      status.textContent = "Analyzing photo with Gemini AI...";
+
+      try {
+        const { data, error } = await sb.functions.invoke("analyze-photo", {
+          body: { imageUrl }
+        });
+
+        if (error) throw error;
+        if (data?.title) document.getElementById("phTitle").value = data.title;
+        if (data?.common_name) document.getElementById("phCommon").value = data.common_name;
+        if (data?.category) document.getElementById("phCategory").value = data.category;
+        if (data?.tags) {
+          document.getElementById("phTags").value = Array.isArray(data.tags) ? data.tags.join(", ") : data.tags;
+        }
+        if (data?.description) document.getElementById("phDesc").value = data.description;
+
+        status.textContent = "Done! Review and click Save Photo.";
+      } catch (err) {
+        status.className = "status error";
+        status.textContent = "AI error: " + (err.message || "Could not analyze photo.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Save / Delete Photo
+    async function savePhoto() {
+      const status = document.getElementById("savePhotoStatus");
       const payload = {
-        id: 1,
-        name: document.getElementById("inName").value.trim(),
-        nickname: document.getElementById("inNick").value.trim(),
-        occupation: "",
-        industry: "",
-        intro: document.getElementById("inIntro").value.trim(),
-        background: document.getElementById("inBackground").value.trim(),
-        interests: document.getElementById("inInterests").value.trim(),
-        skills: "",
-        achievements: document.getElementById("inAchievements").value.trim(),
-        ambitions: document.getElementById("inAmbitions").value.trim(),
-        updated_at: new Date().toISOString()
-      };
-      const { error } = await sb.from("profile").upsert(payload);
-      if (error) return showMsg("adminMsg", error.message, true);
-      showMsg("adminMsg", "Profile saved!");
-    }
-
-    async function addEvent(e) {
-      e.preventDefault();
-      const { error } = await sb.from("life_events").insert({
-        title: document.getElementById("evTitle").value.trim(),
-        event_date: document.getElementById("evDate").value.trim(),
-        category: document.getElementById("evCat").value,
-        description: document.getElementById("evDesc").value.trim(),
-        published: true
-      });
-      if (error) return showMsg("adminMsg", error.message, true);
-      e.target.reset();
-      showMsg("adminMsg", "Note added!");
-      loadAdminData();
-    }
-
-    async function addCategory(e) {
-      e.preventDefault();
-      const name = document.getElementById("catName").value.trim();
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString().slice(-4);
-      const { error } = await sb.from("categories").insert({
-        name,
-        slug,
-        parent_id: document.getElementById("catParent").value || null,
-        description: document.getElementById("catDesc").value.trim()
-      });
-      if (error) return showMsg("adminMsg", error.message, true);
-      e.target.reset();
-      showMsg("adminMsg", "Category added!");
-      loadAdminData();
-    }
-
-    async function addPhoto(e) {
-      e.preventDefault();
-      const tagsRaw = document.getElementById("phTags").value.trim();
-      const { error } = await sb.from("photos").insert({
-        image_url: document.getElementById("phUrl").value.trim(),
+        url: document.getElementById("phUrl").value.trim(),
         title: document.getElementById("phTitle").value.trim(),
-        category_id: document.getElementById("phCat").value || null,
         common_name: document.getElementById("phCommon").value.trim(),
-        scientific_name: document.getElementById("phSci").value.trim(),
-        tags: tagsRaw ? tagsRaw.split(",").map(t => t.trim()).filter(Boolean) : [],
-        description: document.getElementById("phDesc").value.trim(),
-        published: document.getElementById("phPub").checked
+        category: document.getElementById("phCategory").value.trim() || "Nature",
+        tags: document.getElementById("phTags").value.split(",").map(t => t.trim()).filter(Boolean),
+        description: document.getElementById("phDesc").value.trim()
+      };
+
+      if (!payload.url) {
+        status.className = "status error";
+        status.textContent = "Photo URL is required.";
+        return;
+      }
+
+      status.className = "status";
+      status.textContent = "Saving...";
+
+      const { error } = await sb.from("photos").insert([payload]);
+      if (error) {
+        status.className = "status error";
+        status.textContent = error.message;
+        return;
+      }
+
+      status.textContent = "Saved!";
+      ["phUrl", "phTitle", "phCommon", "phCategory", "phTags", "phDesc"].forEach(id => {
+        document.getElementById(id).value = "";
       });
-      if (error) return showMsg("adminMsg", error.message, true);
-      e.target.reset();
-      showMsg("adminMsg", "Photo saved!");
-      loadAdminData();
+      loadPhotos();
     }
 
-    async function togglePhoto(id, publish) {
-      const { error } = await sb.from("photos").update({ published: publish }).eq("id", id);
-      if (error) return showMsg("adminMsg", error.message, true);
-      loadAdminData();
+    function renderAdminPhotos() {
+      const box = document.getElementById("adminPhotoList");
+      if (!box) return;
+      box.innerHTML = allPhotos.map(p => photoCardHTML(p, true)).join("") || `<p class="muted">No saved photos.</p>`;
     }
 
-    async function deleteRow(table, id) {
-      const { error } = await sb.from(table).delete().eq("id", id);
-      if (error) return showMsg("adminMsg", error.message, true);
-      showMsg("adminMsg", "Deleted!");
-      loadAdminData();
+    async function deletePhoto(id) {
+      if (!confirm("Delete this photo?")) return;
+      await sb.from("photos").delete().eq("id", id);
+      loadPhotos();
     }
 
-    window.addEventListener("hashchange", openAdminBySecretHash);
-    document.getElementById("searchInput").addEventListener("input", renderArchive);
-    openSection("overview");
-    openAdminBySecretHash();
+    // Init
+    loadPhotos();
+    checkHash();
   </script>
 </body>
 </html>
