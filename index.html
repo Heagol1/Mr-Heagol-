@@ -43,10 +43,6 @@
       cursor: pointer; font: inherit;
     }
     .links a:hover, .links button:hover { color: var(--accent); }
-    .nav-admin-btn {
-      background: var(--accent) !important; color: #fff !important;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem !important;
-    }
     main { max-width: 1020px; margin: 0 auto; padding: 32px 20px 72px; }
     .hero, .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -110,7 +106,6 @@
         <a href="#about" onclick="showView('home')">About Me</a>
         <a href="#journey" onclick="showView('home')">Journey</a>
         <a href="#archive" onclick="showView('home')">Photography</a>
-        <button id="navAdminBtn" class="nav-admin-btn" onclick="openAdmin()">Admin</button>
       </div>
     </nav>
   </header>
@@ -287,6 +282,7 @@
   <script>
     const SUPABASE_URL = "https://evgjfeuacsljvsmkzing.supabase.co";
     const SUPABASE_KEY = "sb_publishable_I7q2EAAYFLKHdw5Me58irw_K_KLu_qI";
+    const ADMIN_HASH = "#heagol-admin";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let allCategories = [];
@@ -306,7 +302,12 @@
       document.getElementById("homeView").classList.toggle("hidden", view !== "home");
       document.getElementById("loginView").classList.toggle("hidden", view !== "login");
       document.getElementById("adminView").classList.toggle("hidden", view !== "admin");
-      if (view === "home") loadPublicData();
+      if (view === "home") {
+        if (window.location.hash === ADMIN_HASH) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        loadPublicData();
+      }
     }
 
     function switchTab(tabId, btn) {
@@ -316,11 +317,14 @@
       btn.classList.add("active");
     }
 
-    async function openAdmin() {
+    async function openAdminBySecretHash() {
+      if (window.location.hash !== ADMIN_HASH) {
+        showView("home");
+        return;
+      }
       const { data: { session } } = await sb.auth.getSession();
       if (session) {
         currentUser = session.user;
-        document.getElementById("navAdminBtn").textContent = "Dashboard";
         showView("admin");
         await loadAdminData();
       } else {
@@ -335,7 +339,7 @@
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return showMsg("loginMsg", error.message, true);
       currentUser = data.user;
-      document.getElementById("navAdminBtn").textContent = "Dashboard";
+      window.location.hash = ADMIN_HASH;
       showView("admin");
       await loadAdminData();
     }
@@ -343,7 +347,6 @@
     async function handleLogout() {
       await sb.auth.signOut();
       currentUser = null;
-      document.getElementById("navAdminBtn").textContent = "Admin";
       showView("home");
     }
 
@@ -563,8 +566,10 @@
       loadAdminData();
     }
 
+    window.addEventListener("hashchange", openAdminBySecretHash);
     document.getElementById("searchInput").addEventListener("input", renderArchive);
     loadPublicData();
+    openAdminBySecretHash();
   </script>
 </body>
 </html>
