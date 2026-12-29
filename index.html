@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Heagol — Personal Life Archive | Ahid Hasan</title>
+  <meta name="description" content="Mr Heagol personal archive by Heagol (Ahid Hasan). Life journey, Senior Helper in Elevator and Lift Services, and photography archive." />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #1c1e1d;
+      --muted: #5c625e;
+      --accent: #2f5241;
+      --border: #e3e1da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,246,242,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1020px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.4px; font-size: 1.1rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.95rem; }
+    .links a { color: var(--text); text-decoration: none; }
+    .links a:hover { color: var(--accent); }
+    main { max-width: 1020px; margin: 0 auto; padding: 36px 20px 72px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px 28px; margin-bottom: 28px;
+    }
+    .tag {
+      display: inline-block; font-size: 0.8rem; color: var(--accent);
+      background: #e9f0ec; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 1.4rem; margin-bottom: 12px; }
+    .muted { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn.active, .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .cat-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .cat-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .cat-box p { font-size: 0.88rem; color: var(--muted); }
+    .search {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border); text-align: center;
+      padding: 24px 16px; color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">MR HEAGOL</div>
+      <div class="links">
+        <a href="#about">About Me</a>
+        <a href="#journey">Journey</a>
+        <a href="#archive">Photography</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag">Personal Life Archive • Heagol</span>
+      <h1>Mr Heagol</h1>
+      <p class="muted">
+        Welcome to the personal archive of <strong>Heagol</strong> (<strong>Ahid Hasan</strong>) — preserving real-life stories,
+        work experience, and natural photography in a calm, minimalist space.
+      </p>
+    </section>
+
+    <section class="grid-2" id="about">
+      <div class="card">
+        <h2>About Me</h2>
+        <p><strong>Name:</strong> Ahid Hasan</p>
+        <p><strong>Nickname:</strong> Heagol</p>
+        <p><strong>Occupation:</strong> Senior Helper</p>
+        <p><strong>Industry:</strong> Elevator and Lift Services</p>
+        <p class="muted" style="margin-top:10px;">
+          Bio, background, skills, achievements, and future ambitions will be managed from your private Admin Dashboard.
+        </p>
+      </div>
+      <div class="card" id="journey">
+        <h2>Life & Experience</h2>
+        <p class="muted">
+          A dedicated space for real-life milestones, field notes, and professional growth in elevator and lift maintenance.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="archive">
+      <h2>Photography Archive</h2>
+      <p class="muted">Hierarchical library structure ready for future bulk uploads &amp; AI photo identification.</p>
+      <input id="searchInput" class="search" type="search" placeholder="Search categories or varieties (e.g., Roses, Eagles, Rivers)..." style="margin-top:12px;" />
+      <div class="filters" id="filterButtons"></div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    Mr Heagol • Personal Archive of Heagol (Ahid Hasan)
+  </footer>
+
+  <script>
+    const categories = [
+      { main: "FLOWERS", title: "Roses", sub: "Red, White, Pink, Yellow, Wild Roses, Other varieties" },
+      { main: "FLOWERS", title: "Lilies, Orchids, Sunflowers & Jasmine", sub: "Floral collection & other flowers" },
+      { main: "BIRDS", title: "Birds Archive", sub: "Parrots, Eagles, Sparrows, Pigeons, Other Birds" },
+      { main: "ANIMALS", title: "Animals Archive", sub: "Mammals, Reptiles, Aquatic Animals, Other Animals" },
+      { main: "NATURE", title: "Nature Archive", sub: "Forests, Mountains, Rivers, Waterfalls, Sky, Landscapes" },
+      { main: "PLANTS", title: "Plants Archive", sub: "Trees, Leaves, Medicinal Plants, Other Plants" }
+    ];
+    const mains = ["ALL", "FLOWERS", "BIRDS", "ANIMALS", "NATURE", "PLANTS"];
+    let activeMain = "ALL";
+
+    const filterButtons = document.getElementById("filterButtons");
+    const archiveGrid = document.getElementById("archiveGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderFilters() {
+      filterButtons.innerHTML = "";
+      mains.forEach(m => {
+        const b = document.createElement("button");
+        b.className = "btn" + (activeMain === m ? " active" : "");
+        b.textContent = m;
+        b.onclick = () => { activeMain = m; renderFilters(); renderGrid(); };
+        filterButtons.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = categories.filter(c => {
+        const matchMain = activeMain === "ALL" || c.main === activeMain;
+        const matchText = !q || (c.title + " " + c.sub + " " + c.main).toLowerCase().includes(q);
+        return matchMain && matchText;
+      });
+      archiveGrid.innerHTML = filtered.map(c => `
+        <div class="cat-box">
+          <span class="tag">${c.main}</span>
+          <h3>${c.title}</h3>
+          <p>${c.sub}</p>
+        </div>
+      `).join("") || `<p class="muted">No matching category found.</p>`;
+    }
+
+    searchInput.addEventListener("input", renderGrid);
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
